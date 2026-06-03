@@ -2,14 +2,14 @@ terraform {
   required_providers {
     proxmox = {
       source  = "bpg/proxmox"
-      version = "0.71.0" # Una de las versiones más estables y modernas de la serie 0.x
+      version = "0.71.0"
     }
   }
 }
 
 provider "proxmox" {
-  endpoint = "https://192.168.1.2:8006/" # Nota que aquí se usa 'endpoint' y termina en /
-  api_token = var.proxmox_api_token # <- Aquí llamamos a la variable
+  endpoint = "https://192.168.1.60:8006/" 
+  api_token = var.proxmox_api_token # Llamada a la variable
   insecure  = true
 }
 
@@ -17,7 +17,7 @@ resource "proxmox_virtual_environment_vm" "kali_linux_vm" {
   name        = "kali-security-lab"
   description = "Managed by Terraform - DEV"
   tags        = ["kali", "security", "dev"]
-  node_name   = "prox001" # Asegúrate de que coincida con el nombre real de tu nodo (¿prox001 o pve-thinkpad?)
+  node_name   = "prox001" 
   vm_id       = 301
 
   cpu {
@@ -29,7 +29,7 @@ resource "proxmox_virtual_environment_vm" "kali_linux_vm" {
     dedicated = 4096
   }
 
-  # Disco principal en local-lvm (Correcto)
+  # Disco principal en local-lvm 
   disk {
     datastore_id = "local-lvm"
     file_format  = "raw"
@@ -37,7 +37,7 @@ resource "proxmox_virtual_environment_vm" "kali_linux_vm" {
     size         = 40
   }
 
-  # CORRECCIÓN: Apuntamos la inicialización también a local-lvm
+ 
   initialization {
     datastore_id = "local-lvm" 
     ip_config {
